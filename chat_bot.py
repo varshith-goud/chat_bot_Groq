@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 import os
 import tiktoken
 from openai import OpenAI
-
+from transformers import AutoTokenizer
 
 load_dotenv()
 
@@ -51,7 +51,7 @@ class ChatBot:
 
 
    def chat(self):
-    encoding=tiktoken.get_encoding('cl100k_base')
+    encoding=AutoTokenizer.from_pretrained('meta-llama/Meta-Llama-3-8B')
     while True:
            user_input=input("user : (type x to terminate) : ").strip().lower()
 
