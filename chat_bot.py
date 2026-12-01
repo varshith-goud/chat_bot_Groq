@@ -2,6 +2,7 @@
 
 from dotenv import load_dotenv
 import os
+import tiktoken
 from openai import OpenAI
 
 
@@ -50,12 +51,20 @@ class ChatBot:
 
 
    def chat(self):
+    encoding=tiktoken.get_encoding('cl100k_base')
     while True:
            user_input=input("user : (type x to terminate) : ").strip().lower()
+
            if user_input =='x':
                print("Nice chatting with you")
                break
+           token_count=len(encoding.encode(user_input))
+           if token_count > 5:
+               print("Token exceeded try again with shorter one") 
+               continue
            answer=self.bot(user_input)
+           print(token_count)
+           
            print(f"Bot: {answer}")
            
    def report(self):
