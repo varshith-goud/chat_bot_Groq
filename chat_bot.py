@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 from transformers import AutoTokenizer
+import time
 
 load_dotenv()
 
@@ -28,6 +29,18 @@ class ChatBot:
         self.total_tokens = 0
         self.input_tokens = 0
         self.output_tokens = 0
+    def trim_messages(self,max_size=4):
+        if len(self.messages) < max_size:
+            return
+        system_msgs=[m for m in self.messages if m['role'] == 'system']
+        other_msgs=[m for m in self.messages if['role'] != 'system']
+
+        trimmed_msgs = other_msgs[-max_size:]
+
+        self.messages=[*system_msgs,trimmed_msgs]
+
+
+
 
     def bot(self, message: str) -> str:
         self.messages.append({"role": "user", "content": message})
@@ -45,6 +58,7 @@ class ChatBot:
                 delta = chunk.choices[0].delta.content
                 if delta:
                     print(delta, end="", flush=True)
+                    time.sleep(0.05)
                     response_text += delta
 
             # usage = getattr(chunk, "usage", None)
@@ -58,6 +72,7 @@ class ChatBot:
 
         print()
         self.messages.append({"role": "assistant", "content": response_text})
+        self.trim_messages()
         return response_text
 
     def chat(self):
