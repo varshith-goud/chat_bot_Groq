@@ -37,7 +37,7 @@ class ChatBot:
 
         trimmed_msgs = other_msgs[-max_size:]
 
-        self.messages=[*system_msgs,trimmed_msgs]
+        self.messages=[*system_msgs,*trimmed_msgs]
 
 
 
