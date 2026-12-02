@@ -36,7 +36,7 @@ class Analyzer():
 
 def main():
     analyser=Analyzer()
-    result=analyser.sentiment_analysis("pizza was too sour")
+    result=analyser.sentiment_analysis("pizza was too good but waiting was long")
     print(result)
 
 
